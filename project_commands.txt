@@ -43,6 +43,10 @@ Admin:
 
 Customer:
   Any new email + password (auto-registers)
+nina123@gmail.com	nina123
+nk123@yahoo.com	         nk123	
+
+(6 rows, 1 ms)
 
 5. Access H2 Database Consoles
 ------------------------------
@@ -57,6 +61,16 @@ Product DB:
   JDBC URL: jdbc:h2:file:/Users/<your_username>/productdb
   User: sa
   Password: (leave blank)
+
+
+Open a browser and go to:
+
+Product DB → http://localhost:8081/h2-console     (use these links not above)
+
+Customer DB → http://localhost:8082/h2-console
+
+
+
 
 6. Common SQL Queries for Demo
 ------------------------------
