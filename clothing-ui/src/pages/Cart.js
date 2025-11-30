@@ -58,7 +58,7 @@ export default function Cart() {
 
   useEffect(() => {
     loadCart();
-    
+
   }, []);
 
   const updateQuantity = async (itemId, quantity) => {
@@ -157,69 +157,125 @@ export default function Cart() {
     0
   );
 
-  return (
-    <div style={{ padding: 20 }}>
-      <h2>Your Cart</h2>
+return (
+  // NEW: We added a maxWidth and centered margin to frame it nicely
+  <div style={{
+    maxWidth: "600px",
+    margin: "0 auto",
+    padding: "0 20px"
+  }}>
 
-      {error && (
-        <div style={{ color: "crimson", marginBottom: 8 }}>
-          Error: {error}
-        </div>
-      )}
+    {/* NEW: This div creates the "Card" look (White background + Shadow) */}
+    <div style={{
+      background: "white",
+      borderRadius: "16px",
+      boxShadow: "0 10px 30px rgba(0,0,0,0.15)", // Nice drop shadow
+      padding: "32px",
+      marginTop: "20px"
+    }}>
 
-      {cart.items.length === 0 && (
-        <div style={{ marginBottom: 10 }}>
-          Your cart is empty.
-          <div style={{ marginTop: 8 }}>
-            {/* Test button so you can demo even if Shop page has issues */}
-            <button onClick={addSampleItem}>
-              Add sample item to cart
-            </button>
+      <h2 style={{ marginTop: 0, borderBottom: "1px solid #eee", paddingBottom: 16 }}>
+        Your Cart
+      </h2>
+
+      {error && <div style={{ color: "crimson", marginBottom: 16 }}>{error}</div>}
+
+      {loading && <div>Loading cart...</div>}
+
+      {!loading && !error && (!cart || cart.items.length === 0) && (
+        <div style={{ color: "#666", padding: "20px 0", textAlign: "center" }}>
+          Your cart is currently empty.
+          <div style={{ marginTop: 16 }}>
+             {/* Keep your test button if you want it */}
+             <button onClick={addSampleItem} style={{ padding: "8px 16px" }}>
+               Add sample item
+             </button>
           </div>
         </div>
       )}
 
-      <ul style={{ paddingLeft: 16 }}>
-        {cart.items.map((it) => (
-          <li key={it.id} style={{ marginBottom: 8 }}>
-            {it.productName || "Item"} — ${it.price?.toFixed(2) ?? "0.00"} ×{" "}
-            <input
-              type="number"
-              min={1}
-              value={it.quantity}
-              onChange={(e) =>
-                updateQuantity(it.id, Number(e.target.value))
-              }
-              style={{ width: 60 }}
-            />
-            <button
-              onClick={() => removeItem(it.id)}
-              style={{ marginLeft: 8 }}
-            >
-              Remove
-            </button>
-          </li>
-        ))}
-      </ul>
+      {!loading && cart && cart.items.length > 0 && (
+        <>
+          <ul style={{ paddingLeft: 0, listStyle: "none" }}>
+            {cart.items.map((it) => (
+              <li key={it.id} style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                padding: "12px 0",
+                borderBottom: "1px solid #f0f0f0"
+              }}>
+                <div>
+                  <div style={{ fontWeight: "bold", fontSize: "16px" }}>
+                    {it.productName || "Item"}
+                  </div>
+                  <div style={{ color: "#666", fontSize: "14px", marginTop: 4 }}>
+                    ${it.price?.toFixed(2) ?? "0.00"}
+                  </div>
+                </div>
 
-      <div style={{ marginTop: 12, fontWeight: "bold" }}>
-        Total: ${total.toFixed(2)}
-      </div>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ fontSize: 12, color: "#888" }}>Qty:</span>
+                    <input
+                      type="number"
+                      min={1}
+                      value={it.quantity}
+                      onChange={(e) => updateQuantity(it.id, Number(e.target.value))}
+                      style={{ width: 50, padding: "4px", borderRadius: 6, border: "1px solid #ddd" }}
+                    />
+                  </div>
 
-      <button
-        onClick={clearCart}
-        style={{
-          marginTop: 10,
-          background: "#ef4444",
-          color: "white",
-          border: "none",
-          padding: "6px 10px",
-          borderRadius: 8,
-          cursor: "pointer",
-        }}
-      >
-        Clear cart
-      </button>
+                  <button
+                    onClick={() => removeItem(it.id)}
+                    style={{
+                      background: "#fee2e2",
+                      color: "#dc2626",
+                      border: "none",
+                      padding: "6px 12px",
+                      borderRadius: "8px",
+                      cursor: "pointer",
+                      fontWeight: "600"
+                    }}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div style={{
+            marginTop: 24,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            fontSize: "20px",
+            fontWeight: "bold"
+          }}>
+            <span>Total:</span>
+            <span>${total.toFixed(2)}</span>
+          </div>
+
+          <button
+            onClick={clearCart}
+            style={{
+              marginTop: 24,
+              width: "100%",
+              background: "#111827",
+              color: "white",
+              border: "none",
+              padding: "12px",
+              borderRadius: "10px",
+              fontSize: "16px",
+              cursor: "pointer"
+            }}
+          >
+            Checkout / Clear Cart
+          </button>
+        </>
+      )}
     </div>
-  );
+  </div>
+);
 }
