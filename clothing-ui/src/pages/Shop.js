@@ -19,15 +19,19 @@ export default function Shop() {
   }, []);
 
   const addToCart = async (productId) => {
-    setMsg("");
-    await fetch(CART_API(user.customerId), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ productId, quantity: 1 })
-    });
-    setMsg("Added to cart!");
-    setTimeout(()=>setMsg(""), 1500);
-  };
+      setMsg("");
+      await fetch(CART_API(user.customerId), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId, quantity: 1 })
+      });
+
+      // Refresh the count on cart page
+      window.dispatchEvent(new Event("cartUpdated"));
+
+      setMsg("Added to cart!");
+      setTimeout(()=>setMsg(""), 1500);
+    };
 
   if (loading) return <div style={{ padding: 20 }}>Loading products…</div>;
 

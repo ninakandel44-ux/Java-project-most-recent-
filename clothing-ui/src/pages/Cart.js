@@ -73,6 +73,7 @@ export default function Cart() {
       }
 
       await loadCart();
+      window.dispatchEvent(new Event("cartUpdated"));
     } catch (e) {
       console.error(e);
       setError(e.message);
@@ -91,6 +92,8 @@ export default function Cart() {
       }
 
       await loadCart();
+      window.dispatchEvent(new Event("cartUpdated"));
+
     } catch (e) {
       console.error(e);
       setError(e.message);
@@ -109,6 +112,8 @@ export default function Cart() {
       }
 
       await loadCart();
+      window.dispatchEvent(new Event("cartUpdated"));
+
     } catch (e) {
       console.error(e);
       setError(e.message);
